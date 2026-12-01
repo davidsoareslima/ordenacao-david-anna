@@ -75,6 +75,10 @@ int main(void) {
     testaAlgoritmo("selection", selectionSort);
     testaMetricas("selection", "{5,1,4,2,8}", selectionSort, base, 5, 10, 2);
     testaMetricas("selection", "ordenado", selectionSort, ordenado, 5, 10, 0);
+    testaAlgoritmo("merge", mergeSort);
+    testaMetricas("merge", "{5,1,4,2,8}", mergeSort, base, 5, 8, 24);
+    testaMetricas("merge", "ordenado", mergeSort, ordenado, 5, 7, 24);
+
 
 
     if (falhas > 0) {
