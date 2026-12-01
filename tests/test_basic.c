@@ -72,6 +72,10 @@ int main(void) {
     testaAlgoritmo("bubble", bubbleSort);
     testaMetricas("bubble", "{5,1,4,2,8}", bubbleSort, base, 5, 9, 4);
     testaMetricas("bubble", "ordenado", bubbleSort, ordenado, 5, 4, 0);
+    testaAlgoritmo("selection", selectionSort);
+    testaMetricas("selection", "{5,1,4,2,8}", selectionSort, base, 5, 10, 2);
+    testaMetricas("selection", "ordenado", selectionSort, ordenado, 5, 10, 0);
+
 
     if (falhas > 0) {
         printf("\n%d teste(s) falharam\n", falhas);
