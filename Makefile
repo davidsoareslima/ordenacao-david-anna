@@ -26,8 +26,9 @@ $(TARGET): $(OBJS)
 $(TEST_TARGET): $(TEST_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^
 
-bench_sort: src/bench_sort.c $(ALG_SRCS)
-	$(CC) -Wall -Wextra -std=c11 -O2 -o $@ $^
+bench: src/bench.c $(ALG_SRCS)
+	$(CC) $(WARN) -O2 -o bench_sort src/bench.c $(ALG_SRCS)
+	./bench_sort > docs/resultados.csv
 
 %.o: %.c
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
@@ -53,7 +54,7 @@ clean:
 	rm -f $(TARGET) $(TEST_TARGET) $(PROF_TARGET) bench_sort $(ALL_OBJS) $(ALL_OBJS:.o=.d) \
 	      $(ALL_OBJS:.o=.gcda) $(ALL_OBJS:.o=.gcno) *.gcov gmon.out
 
-.PHONY: all test coverage profile cppcheck bench_sort clean
+.PHONY: all test coverage profile cppcheck bench clean
 
 -include $(ALL_OBJS:.o=.d)
 

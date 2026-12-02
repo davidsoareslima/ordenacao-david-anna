@@ -1,5 +1,0 @@
-src/bench_sort.c:38:26: style: Parameter 'argv' can be declared as const array [constParameter]
-int main(int argc, char *argv[]) {
-                         ^
-nofile:0:0: information: Active checkers: 106/592 (use --checkers-report=<filename> to see details) [checkersReport]
-
