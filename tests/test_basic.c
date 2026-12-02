@@ -30,7 +30,33 @@ static void verifica(const char *alg, const char *caso, SortFn fn, const int ori
     if (!ok) falhas++;
     free(v);
 }
+// testa vetores maiores (10000 elementos)
+static void testaGrandes(const char *nome, SortFn fn) {
+    int n = 10000;
+    int *v = malloc(n * sizeof(int));
+    if (v == NULL) {
+        fprintf(stderr, "erro ao alocar memoria\n");
+        exit(1);
+    }
 
+    srand(1);
+    for (int i = 0; i < n; i++) {
+        v[i] = rand() % 5000;
+    }
+    verifica(nome, "grande aleatorio", fn, v, n);
+
+    for (int i = 0; i < n; i++) {
+        v[i] = i;
+    }
+    verifica(nome, "grande ordenado", fn, v, n);
+
+    for (int i = 0; i < n; i++) {
+        v[i] = n - i;
+    }
+    verifica(nome, "grande invertido", fn, v, n);
+
+    free(v);
+}
 static void testaAlgoritmo(const char *nome, SortFn fn) {
     int aleatorio[] = {5, 1, 4, 2, 8};
     int ordenado[] = {1, 2, 3, 4, 5, 6};
@@ -46,6 +72,16 @@ static void testaAlgoritmo(const char *nome, SortFn fn) {
     verifica(nome, "negativos", fn, negativos, 5);
     verifica(nome, "n=1", fn, unico, 1);
     verifica(nome, "n=0", fn, vazio, 0);
+    int dois_ord[] = {1, 2};
+    int dois_inv[] = {2, 1};
+    int iguais[] = {7, 7, 7, 7};
+
+    verifica(nome, "n=2 ordenado", fn, dois_ord, 2);
+    verifica(nome, "n=2 invertido", fn, dois_inv, 2);
+    verifica(nome, "todos iguais", fn, iguais, 4);
+    testaGrandes(nome, fn);
+
+       
 }
 
 static void testaMetricas(const char *alg, const char *caso, SortFn fn,
