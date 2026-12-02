@@ -84,7 +84,10 @@ int main(void) {
     testaAlgoritmo("quick", quickSort);
     testaMetricas("quick", "{5,1,4,2,8}", quickSort, base, 5, 11, 2);
     testaMetricas("quick", "ordenado", quickSort, ordenado, 5, 12, 0);
-
+    testaAlgoritmo("heap", heapSort);
+    testaMetricas("heap", "{5,1,4,2,8}", heapSort, base, 5, 12, 10);
+    testaMetricas("heap", "ordenado", heapSort, ordenado, 5, 12, 10);
+    
     if (falhas > 0) {
         printf("\n%d teste(s) falharam\n", falhas);
         return 1;
