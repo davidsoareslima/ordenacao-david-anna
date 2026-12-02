@@ -4,8 +4,8 @@
 static void quickSortRec(int v[], int inicio, int fim, Metricas *m) {
     int i = inicio;
     int j = fim;
+    // pivo no meio para evitar pior caso O(n^2) em vetores ja ordenados ou invertidos
     int pivo = v[inicio + (fim - inicio) / 2];
-
     while (i <= j) {
         while (1) {
             m->comparacoes++;
