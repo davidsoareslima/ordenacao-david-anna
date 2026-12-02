@@ -1,3 +1,4 @@
+
 CC = gcc
 WARN = -Wall -Wextra -std=c11
 CFLAGS = $(WARN) -O2
@@ -5,6 +6,7 @@ DEPFLAGS = -MMD -MP
 
 ALG_SRCS = src/basicos/bubble.c src/basicos/selection.c src/basicos/insertion.c \
            src/avancados/merge.c src/avancados/quick.c src/avancados/heap.c
+
 SRCS = src/main.c $(ALG_SRCS)
 TEST_SRCS = tests/test_basic.c $(ALG_SRCS)
 
@@ -23,6 +25,9 @@ $(TARGET): $(OBJS)
 
 $(TEST_TARGET): $(TEST_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^
+
+bench_sort: src/bench_sort.c $(ALG_SRCS)
+	$(CC) -Wall -Wextra -std=c11 -O2 -o $@ $^
 
 %.o: %.c
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
@@ -45,10 +50,10 @@ profile: $(SRCS)
 	gprof $(PROF_TARGET) gmon.out > docs/perfil_bruto.txt
 
 clean:
-	rm -f $(TARGET) $(TEST_TARGET) $(PROF_TARGET) $(ALL_OBJS) $(ALL_OBJS:.o=.d) \
+	rm -f $(TARGET) $(TEST_TARGET) $(PROF_TARGET) bench_sort $(ALL_OBJS) $(ALL_OBJS:.o=.d) \
 	      $(ALL_OBJS:.o=.gcda) $(ALL_OBJS:.o=.gcno) *.gcov gmon.out
 
-.PHONY: all test coverage profile cppcheck clean
+.PHONY: all test coverage profile cppcheck bench_sort clean
 
 -include $(ALL_OBJS:.o=.d)
 
