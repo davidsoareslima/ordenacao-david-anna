@@ -1,5 +1,6 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c11 -O2
+WARN = -Wall -Wextra -std=c11
+CFLAGS = $(WARN) -O2
 DEPFLAGS = -MMD -MP
 
 ALG_SRCS = src/basicos/bubble.c src/basicos/selection.c src/basicos/insertion.c \
@@ -13,6 +14,7 @@ ALL_OBJS = $(sort $(OBJS) $(TEST_OBJS))
 
 TARGET = sort_main
 TEST_TARGET = test_basic
+PROF_TARGET = sort_profile
 
 all: $(TARGET)
 
@@ -28,10 +30,20 @@ $(TEST_TARGET): $(TEST_OBJS)
 test: $(TEST_TARGET)
 	./$(TEST_TARGET)
 
-clean:
-	rm -f $(TARGET) $(TEST_TARGET) $(ALL_OBJS) $(ALL_OBJS:.o=.d)
+coverage:
+	$(MAKE) clean
+	$(MAKE) CFLAGS="$(WARN) -O0 -g --coverage" test
+	gcov -b $(ALG_SRCS:.c=.gcda)
 
-.PHONY: all test clean
+profile: $(SRCS)
+	$(CC) $(WARN) -O0 -g -pg -o $(PROF_TARGET) $(SRCS)
+	./$(PROF_TARGET) 10000
+	gprof $(PROF_TARGET) gmon.out > docs/gprof.txt
+
+clean:
+	rm -f $(TARGET) $(TEST_TARGET) $(PROF_TARGET) $(ALL_OBJS) $(ALL_OBJS:.o=.d) \
+	      $(ALL_OBJS:.o=.gcda) $(ALL_OBJS:.o=.gcno) *.gcov gmon.out
+
+.PHONY: all test coverage profile clean
 
 -include $(ALL_OBJS:.o=.d)
-
