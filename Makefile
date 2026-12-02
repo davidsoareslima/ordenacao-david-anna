@@ -44,6 +44,12 @@ clean:
 	rm -f $(TARGET) $(TEST_TARGET) $(PROF_TARGET) $(ALL_OBJS) $(ALL_OBJS:.o=.d) \
 	      $(ALL_OBJS:.o=.gcda) $(ALL_OBJS:.o=.gcno) *.gcov gmon.out
 
-.PHONY: all test coverage profile clean
+.PHONY: all test coverage profile cppcheck clean
 
 -include $(ALL_OBJS:.o=.d)
+
+# Análise estática
+cppcheck:
+	cppcheck --enable=warning,style,performance,portability --std=c11 \
+	  --inline-suppr --suppress=missingIncludeSystem src tests 2> docs/cppcheck_bruto.txt
+	@echo "Resultado em docs/cppcheck_bruto.txt"
