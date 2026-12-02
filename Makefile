@@ -38,7 +38,7 @@ coverage:
 profile: $(SRCS)
 	$(CC) $(WARN) -O0 -g -pg -o $(PROF_TARGET) $(SRCS)
 	./$(PROF_TARGET) 10000
-	gprof $(PROF_TARGET) gmon.out > docs/gprof.txt
+	gprof $(PROF_TARGET) gmon.out > docs/perfil_bruto.txt
 
 clean:
 	rm -f $(TARGET) $(TEST_TARGET) $(PROF_TARGET) $(ALL_OBJS) $(ALL_OBJS:.o=.d) \
