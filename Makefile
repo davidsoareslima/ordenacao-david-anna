@@ -32,8 +32,12 @@ test: $(TEST_TARGET)
 
 coverage:
 	$(MAKE) clean
+	mkdir -p docs/gcov
 	$(MAKE) CFLAGS="$(WARN) -O0 -g --coverage" test
-	gcov -b $(ALG_SRCS:.c=.gcda)
+	gcov -b $(ALG_SRCS:.c=.gcda) > docs/gcov/resumo.txt
+	mv *.gcov docs/gcov/
+	$(MAKE) clean
+	cat docs/gcov/resumo.txt
 
 profile: $(SRCS)
 	$(CC) $(WARN) -O0 -g -pg -o $(PROF_TARGET) $(SRCS)
