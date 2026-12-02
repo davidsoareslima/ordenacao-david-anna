@@ -1,0 +1,29 @@
+        -:    0:Source:src/basicos/selection.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+function selectionSort called 15 returned 100% blocks executed 100%
+       15:    3:void selectionSort(int v[], int n, Metricas *m) {
+    30049:    4:    for (int i = 0; i < n - 1; i++) {
+branch  0 taken 100%
+branch  1 taken 1% (fallthrough)
+    30034:    5:        int menor = i;
+150015133:    6:        for (int j = i + 1; j < n; j++) {
+branch  0 taken 100%
+branch  1 taken 1% (fallthrough)
+149985099:    7:            m->comparacoes++;
+149985099:    8:            if (v[j] < v[menor]) {
+branch  0 taken 17% (fallthrough)
+branch  1 taken 83%
+ 25074895:    9:                menor = j;
+        -:   10:            }
+        -:   11:        }
+    30034:   12:        if (menor != i) {
+branch  0 taken 50% (fallthrough)
+branch  1 taken 50%
+    15004:   13:            int tmp = v[i];
+    15004:   14:            v[i] = v[menor];
+    15004:   15:            v[menor] = tmp;
+    15004:   16:            m->trocas++;
+        -:   17:        }
+        -:   18:    }
+       15:   19:}

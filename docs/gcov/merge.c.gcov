@@ -1,0 +1,87 @@
+        -:    0:Source:src/avancados/merge.c
+        -:    1:#include <stdio.h>
+        -:    2:#include <stdlib.h>
+        -:    3:#include "../algoritmos.h"
+        -:    4:
+function intercala called 30034 returned 100% blocks executed 100%
+    30034:    5:static void intercala(int v[], int aux[], int ini, int meio, int fim, Metricas *m) {
+    30034:    6:    int i = ini;
+    30034:    7:    int j = meio + 1;
+    30034:    8:    int k = ini;
+        -:    9:
+   284116:   10:    while (i <= meio && j <= fim) {
+branch  0 taken 95% (fallthrough)
+branch  1 taken 5%
+branch  2 taken 94%
+branch  3 taken 6% (fallthrough)
+   254082:   11:        m->comparacoes++;
+   254082:   12:        if (v[i] <= v[j]) {
+branch  0 taken 51% (fallthrough)
+branch  1 taken 49%
+   130369:   13:            aux[k++] = v[i++];
+        -:   14:        } else {
+   123713:   15:            aux[k++] = v[j++];
+        -:   16:        }
+   254082:   17:        m->trocas++;
+        -:   18:    }
+        -:   19:
+   106752:   20:    while (i <= meio) {
+branch  0 taken 72%
+branch  1 taken 28% (fallthrough)
+    76718:   21:        aux[k++] = v[i++];
+    76718:   22:        m->trocas++;
+        -:   23:    }
+        -:   24:
+   100194:   25:    while (j <= fim) {
+branch  0 taken 70%
+branch  1 taken 30% (fallthrough)
+    70160:   26:        aux[k++] = v[j++];
+    70160:   27:        m->trocas++;
+        -:   28:    }
+        -:   29:
+   430994:   30:    for (k = ini; k <= fim; k++) {
+branch  0 taken 93%
+branch  1 taken 7% (fallthrough)
+   400960:   31:        v[k] = aux[k];
+   400960:   32:        m->trocas++;
+        -:   33:    }
+    30034:   34:}
+        -:   35:
+function ordena called 60081 returned 100% blocks executed 100%
+    60081:   36:static void ordena(int v[], int aux[], int ini, int fim, Metricas *m) {
+    60081:   37:    if (ini >= fim) {
+branch  0 taken 50% (fallthrough)
+branch  1 taken 50%
+    30047:   38:        return;
+        -:   39:    }
+        -:   40:
+    30034:   41:    int meio = ini + (fim - ini) / 2;
+    30034:   42:    ordena(v, aux, ini, meio, m);
+call    0 returned 100%
+    30034:   43:    ordena(v, aux, meio + 1, fim, m);
+call    0 returned 100%
+    30034:   44:    intercala(v, aux, ini, meio, fim, m);
+call    0 returned 100%
+        -:   45:}
+        -:   46:
+function mergeSort called 15 returned 100% blocks executed 75%
+       15:   47:void mergeSort(int v[], int n, Metricas *m) {
+       15:   48:    if (n < 2) {
+branch  0 taken 13% (fallthrough)
+branch  1 taken 87%
+        2:   49:        return;
+        -:   50:    }
+        -:   51:
+       13:   52:    int *aux = malloc((size_t)n * sizeof(int));
+       13:   53:    if (aux == NULL) {
+branch  0 taken 0% (fallthrough)
+branch  1 taken 100%
+    #####:   54:        fprintf(stderr, "erro ao alocar memoria no merge sort\n");
+call    0 never executed
+    #####:   55:        return;
+        -:   56:    }
+        -:   57:
+       13:   58:    ordena(v, aux, 0, n - 1, m);
+call    0 returned 100%
+       13:   59:    free(aux);
+        -:   60:}

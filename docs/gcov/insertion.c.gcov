@@ -1,0 +1,31 @@
+        -:    0:Source:src/basicos/insertion.c
+        -:    1:
+        -:    2:#include "../algoritmos.h"
+        -:    3:
+function insertionSort called 15 returned 100% blocks executed 100%
+       15:    4:void insertionSort(int v[], int n, Metricas *m) {
+    30049:    5:    for (int i = 1; i < n; i++) {
+branch  0 taken 100%
+branch  1 taken 1% (fallthrough)
+    30034:    6:        int chave = v[i];
+    30034:    7:        int j = i - 1;
+        -:    8:
+ 75188947:    9:        while (j >= 0) {
+branch  0 taken 100%
+branch  1 taken 1% (fallthrough)
+ 75178933:   10:            m->comparacoes++;
+        -:   11:
+ 75178933:   12:            if (v[j] > chave) {
+branch  0 taken 100% (fallthrough)
+branch  1 taken 1%
+ 75158913:   13:                v[j + 1] = v[j];
+ 75158913:   14:                m->trocas++;
+ 75158913:   15:                j--;
+        -:   16:            } else {
+    20020:   17:                break;
+        -:   18:            }
+        -:   19:        }
+        -:   20:
+    30034:   21:        v[j + 1] = chave;
+        -:   22:    }
+       15:   23:}

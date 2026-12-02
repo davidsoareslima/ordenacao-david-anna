@@ -1,0 +1,76 @@
+        -:    0:Source:src/avancados/quick.c
+        -:    1:
+        -:    2:#include "../algoritmos.h"
+        -:    3:
+function quickSortRec called 20238 returned 100% blocks executed 100%
+    20238:    4:static void quickSortRec(int v[], int inicio, int fim, Metricas *m) {
+    20238:    5:    int i = inicio;
+    20238:    6:    int j = fim;
+        -:    7:    // pivo no meio para evitar pior caso O(n^2) em vetores ja ordenados ou invertidos
+    20238:    8:    int pivo = v[inicio + (fim - inicio) / 2];
+    94823:    9:    while (i <= j) {
+branch  0 taken 73% (fallthrough)
+branch  1 taken 27%
+        -:   10:        while (1) {
+   206757:   11:            m->comparacoes++;
+   206757:   12:            if (v[i] < pivo) {
+branch  0 taken 74% (fallthrough)
+branch  1 taken 26%
+   152410:   13:                i++;
+        -:   14:            } else {
+    54347:   15:                break;
+        -:   16:            }
+        -:   17:        }
+        -:   18:
+        -:   19:        while (1) {
+   216768:   20:            m->comparacoes++;
+   216768:   21:            if (v[j] > pivo) {
+branch  0 taken 75% (fallthrough)
+branch  1 taken 25%
+   162421:   22:                j--;
+        -:   23:            } else {
+    54347:   24:                break;
+        -:   25:            }
+        -:   26:        }
+        -:   27:
+    54347:   28:        if (i <= j) {
+branch  0 taken 4% (fallthrough)
+branch  1 taken 96%
+    52386:   29:            if (i < j) {
+branch  0 taken 73% (fallthrough)
+branch  1 taken 27%
+    38096:   30:                int temp = v[i];
+    38096:   31:                v[i] = v[j];
+    38096:   32:                v[j] = temp;
+    38096:   33:                m->trocas++;
+        -:   34:            }
+        -:   35:
+    52386:   36:            i++;
+    52386:   37:            j--;
+        -:   38:        }
+        -:   39:    }
+        -:   40:
+    20238:   41:    if (inicio < j) {
+branch  0 taken 41% (fallthrough)
+branch  1 taken 59%
+     8308:   42:        quickSortRec(v, inicio, j, m);
+call    0 returned 100%
+        -:   43:    }
+        -:   44:
+    20238:   45:    if (i < fim) {
+branch  0 taken 59% (fallthrough)
+branch  1 taken 41%
+    11917:   46:        quickSortRec(v, i, fim, m);
+call    0 returned 100%
+        -:   47:    }
+    20238:   48:}
+        -:   49:
+function quickSort called 15 returned 100% blocks executed 100%
+       15:   50:void quickSort(int v[], int n, Metricas *m) {
+       15:   51:    if (n > 1) {
+branch  0 taken 87% (fallthrough)
+branch  1 taken 13%
+       13:   52:        quickSortRec(v, 0, n - 1, m);
+call    0 returned 100%
+        -:   53:    }
+       15:   54:}

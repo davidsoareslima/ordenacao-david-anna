@@ -1,0 +1,43 @@
+File 'src/basicos/bubble.c'
+Lines executed:100.00% of 14
+Branches executed:100.00% of 8
+Taken at least once:100.00% of 8
+No calls
+Creating 'bubble.c.gcov'
+
+File 'src/basicos/selection.c'
+Lines executed:100.00% of 13
+Branches executed:100.00% of 8
+Taken at least once:100.00% of 8
+No calls
+Creating 'selection.c.gcov'
+
+File 'src/basicos/insertion.c'
+Lines executed:100.00% of 13
+Branches executed:100.00% of 6
+Taken at least once:100.00% of 6
+No calls
+Creating 'insertion.c.gcov'
+
+File 'src/avancados/merge.c'
+Lines executed:94.44% of 36
+Branches executed:100.00% of 18
+Taken at least once:94.44% of 18
+Calls executed:80.00% of 5
+Creating 'merge.c.gcov'
+
+File 'src/avancados/quick.c'
+Lines executed:100.00% of 30
+Branches executed:100.00% of 16
+Taken at least once:100.00% of 16
+Calls executed:100.00% of 3
+Creating 'quick.c.gcov'
+
+File 'src/avancados/heap.c'
+Lines executed:100.00% of 29
+Branches executed:100.00% of 14
+Taken at least once:100.00% of 14
+Calls executed:100.00% of 3
+Creating 'heap.c.gcov'
+
+Lines executed:98.52% of 135

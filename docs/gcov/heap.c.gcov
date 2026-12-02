@@ -1,0 +1,66 @@
+        -:    0:Source:src/avancados/heap.c
+        -:    1:
+        -:    2:#include "../algoritmos.h"
+        -:    3:
+function desceHeap called 387886 returned 100% blocks executed 100%
+   387886:    4:static void desceHeap(int v[], int n, int i, Metricas *m) {
+   387886:    5:    int maior = i;
+   387886:    6:    int esquerda = 2 * i + 1;
+   387886:    7:    int direita = 2 * i + 2;
+        -:    8:
+   387886:    9:    if (esquerda < n) {
+branch  0 taken 91% (fallthrough)
+branch  1 taken 9%
+   353386:   10:        m->comparacoes++;
+   353386:   11:        if (v[esquerda] > v[maior]) {
+branch  0 taken 95% (fallthrough)
+branch  1 taken 5%
+   335223:   12:            maior = esquerda;
+        -:   13:        }
+        -:   14:    }
+        -:   15:
+   387886:   16:    if (direita < n) {
+branch  0 taken 91% (fallthrough)
+branch  1 taken 9%
+   353192:   17:        m->comparacoes++;
+   353192:   18:        if (v[direita] > v[maior]) {
+branch  0 taken 47% (fallthrough)
+branch  1 taken 53%
+   165215:   19:            maior = direita;
+        -:   20:        }
+        -:   21:    }
+        -:   22:
+   387886:   23:    if (maior != i) {
+branch  0 taken 88% (fallthrough)
+branch  1 taken 12%
+   342831:   24:        int temp = v[i];
+   342831:   25:        v[i] = v[maior];
+   342831:   26:        v[maior] = temp;
+   342831:   27:        m->trocas++;
+        -:   28:
+   342831:   29:        desceHeap(v, n, maior, m);
+call    0 returned 100%
+        -:   30:    }
+   387886:   31:}
+        -:   32:
+function heapSort called 15 returned 100% blocks executed 100%
+       15:   33:void heapSort(int v[], int n, Metricas *m) {
+    15036:   34:    for (int i = n / 2 - 1; i >= 0; i--) {
+branch  0 taken 100%
+branch  1 taken 1% (fallthrough)
+    15021:   35:        desceHeap(v, n, i, m);
+call    0 returned 100%
+        -:   36:    }
+        -:   37:
+    30049:   38:    for (int i = n - 1; i > 0; i--) {
+branch  0 taken 100%
+branch  1 taken 1% (fallthrough)
+    30034:   39:        int temp = v[0];
+    30034:   40:        v[0] = v[i];
+    30034:   41:        v[i] = temp;
+    30034:   42:        m->trocas++;
+        -:   43:
+    30034:   44:        desceHeap(v, i, 0, m);
+call    0 returned 100%
+        -:   45:    }
+       15:   46:}
